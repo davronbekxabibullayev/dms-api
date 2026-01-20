@@ -1,0 +1,77 @@
+﻿@model LoginViewModel
+
+<div class="row">
+    <div class="col-md-4">
+    </div>
+    <div class="col-md-4">
+        <div class="card2 card border-0 px-4 py-5">
+            <form asp-route="Login">
+                @if (Model.VisibleExternalProviders.Any())
+                {
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="row px-3">
+                        <div class="col-md-12 mb-2 d-flex  justify-content-center">
+                            <h5 class="mb-0 mr-4 mt-2">Войти в систему</h5>
+                        </div>
+                        <div class="col-md-12 external-login d-flex justify-content-center">
+                            @foreach (var provider in Model.VisibleExternalProviders)
+                            {
+                                <a title="@provider.AuthenticationScheme" class="external-link" asp-controller="External"
+                           asp-action="Challenge"
+                           asp-route-scheme="@provider.AuthenticationScheme"
+                           asp-route-returnUrl="@Model.ReturnUrl">
+                                    <img class="external-logo-@provider.AuthenticationScheme.ToLower()" src="~/themes/default/img/logo_@(provider.AuthenticationScheme.ToLower()).png" />
+                                </a>
+                            }
+                        </div>
+
+                    </div>
+                }
+                @if (Model.EnableLocalLogin)
+                {
+
+                    <div class="row px-3 mb-2">
+                        <div class="line"></div> <small class="or text-center">ИЛИ</small>
+                        <div class="line"></div>
+                    </div>
+                    <div class="row px-3">
+                        <label class="mb-1">
+                            <h6 class="mb-0 text-sm">Логин</h6>
+                        </label> <input class="mb-4" asp-for="Username" placeholder="Введите email или номер телефона" required>
+                    </div>
+                    <div class="row px-3">
+                        <label class="mb-1">
+                            <h6 class="mb-0 text-sm">Пароль</h6>
+                        </label> <input type="password" asp-for="Password" placeholder="Введите пароль" required>
+                    </div>
+                    @if (Model.AllowRememberLogin)
+                    {
+                        <div class="row px-3 mb-4">
+                            <div class="custom-control custom-checkbox custom-control-inline">
+                                <input type="checkbox" asp-for="RememberLogin" class="custom-control-input">
+                                <label asp-for="RememberLogin" class="custom-control-label text-sm">Запомнить меня</label>
+                            </div>
+                            @*<a asp-action="ForgotPassword" asp-route-returnurl="@Model.ReturnUrl" class="text-warning ml-auto mb-0 text-sm">Забыли пароль?</a>*@
+                        </div>
+                    }
+                    <div class="mb-3 px-3 d-flex d-flex-row justify-content-between">
+                        <button type="submit" name="button" value="login" class="btn btn-primary text-center">Войти</button>
+                    </div>
+                    @*<div class="mb-3 px-3 d-flex d-flex-row justify-content-center">
+                        <small class="font-weight-bold">
+                            Нет учетной записи?
+                            <a class="text-primary" asp-action="Register" asp-route-returnurl="@Model.ReturnUrl">Регистрация</a>
+                        </small>
+                    </div>*@
+
+                }
+            </form>
+            <div class="error-message">
+                <partial name="_ValidationSummary" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+    </div>
+</div>

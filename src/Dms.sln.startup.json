@@ -1,0 +1,40 @@
+/*
+    This is a configuration file for the SwitchStartupProject Visual Studio Extension
+    See https://heptapod.host/thirteen/switchstartupproject/blob/branch/current/Configuration.md
+*/
+{
+  /*  Configuration File Version  */
+  "Version": 3,
+
+  /*  Create an item in the dropdown list for each project in the solution?  */
+  "ListAllProjects": false,
+
+  "MultiProjectConfigurations": {
+    "NeededProjects (Debug)": {
+      "Projects": {
+        "Dms.Gateway.Api": {
+          "ProfileName": "Dms.Gateway.Api"
+        },
+        "Dms.Identity.Api": {
+          "ProfileName": "Dms.Identity.Api"
+        },
+        "Dms.Appointment.Api": {
+          "ProfileName": "Dms.Appointment.Api"
+        },
+        "Dms.Clinic.Api": {
+          "ProfileName": "Dms.Clinic.Api"
+        },
+        "Dms.Common.Api": {
+          "ProfileName": "Dms.Common.Api"
+        },
+        "Dms.Payment.Api": {
+          "ProfileName": "Dms.Payment.Api"
+        },
+        "Dms.Warehouse.Api": {
+          "ProfileName": "Dms.Warehouse.Api"
+        }
+      },
+      "SolutionConfiguration": "Debug"
+    }
+  }
+}

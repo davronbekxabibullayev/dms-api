@@ -1,0 +1,108 @@
+{
+  "Routes": [
+    //Common service
+    {
+      "DownstreamPathTemplate": "/{path}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 8120
+        }
+      ],
+      "UpstreamPathTemplate": "/common-service/{path}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "DangerousAcceptAnyServerCertificateValidator": true,
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 99999,
+        "DurationOfBreak": 1000,
+        "TimeoutValue": 30000
+      }
+    },
+    //Clinic service
+    {
+      "DownstreamPathTemplate": "/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 8130
+        }
+      ],
+      "UpstreamPathTemplate": "/clinic-service/{everything}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "DangerousAcceptAnyServerCertificateValidator": true,
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 99999,
+        "DurationOfBreak": 1000,
+        "TimeoutValue": 30000
+      }
+    },
+    //Warehouse service
+    {
+      "DownstreamPathTemplate": "/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 8140
+        }
+      ],
+      "UpstreamPathTemplate": "/warehouse-service/{everything}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "DangerousAcceptAnyServerCertificateValidator": true,
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 99999,
+        "DurationOfBreak": 1000,
+        "TimeoutValue": 30000
+      }
+    },
+    //Appointment service
+    {
+      "DownstreamPathTemplate": "/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 8150
+        }
+      ],
+      "UpstreamPathTemplate": "/appointment-service/{everything}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "DangerousAcceptAnyServerCertificateValidator": true,
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 99999,
+        "DurationOfBreak": 1000,
+        "TimeoutValue": 30000
+      }
+    },
+    //Payment service
+    {
+      "DownstreamPathTemplate": "/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 8160
+        }
+      ],
+      "UpstreamPathTemplate": "/payment-service/{everything}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "DangerousAcceptAnyServerCertificateValidator": true,
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 99999,
+        "DurationOfBreak": 1000,
+        "TimeoutValue": 30000
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "SkipSslValidation": true,
+    "DangerousAcceptAnyServerCertificateValidator": true,
+    "QoSOptions": {
+      "ExceptionsAllowedBeforeBreaking": 99999,
+      "DurationOfBreak": 1000,
+      "TimeoutValue": 30000
+    }
+  }
+}
